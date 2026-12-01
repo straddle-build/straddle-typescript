@@ -36,9 +36,13 @@ const client = new StraddleAPI({
   bearer: process.env['BEARER'], // defaults to the BEARER env var
 });
 
-const account = await client.accounts.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+const page = await client.customers.list({
+  page_number: 1,
+  page_size: 10,
+  sort_order: 'asc',
+});
 
-console.log(account);
+console.log(page);
 ```
 
 Method names, parameter shapes, and response types are generated from the API description — do not guess them. Look up the exact call signature in [api.md](../../../api.md) before writing a call.
@@ -51,7 +55,11 @@ Non-success responses throw generated API errors. Error objects expose status, h
 import { APIError } from '@straddlecom/straddle';
 
 try {
-  const account = await client.accounts.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+  const page = await client.customers.list({
+    page_number: 1,
+    page_size: 10,
+    sort_order: 'asc',
+  });
 } catch (err) {
   if (err instanceof APIError) {
     console.log(err.status, err.name, err.headers);

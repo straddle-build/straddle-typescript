@@ -1,8 +1,8 @@
-# Straddle API
+# Straddle TypeScript SDK
 
 This library provides convenient access to the Straddle API from TypeScript or JavaScript.
 
-The full API of this library can be found in [api.md](./api.md).
+The REST API documentation can be found on [docs.straddle.com](https://docs.straddle.com). The full API of this library can be found in [api.md](./api.md).
 
 <br />
 
@@ -11,6 +11,8 @@ The full API of this library can be found in [api.md](./api.md).
 - [Installation](#installation)
 - [Usage](#usage)
 - [API Reference](./api.md)
+- [Environments and account scoping](#environments-and-account-scoping)
+- [Idempotency keys](#idempotency-keys)
 - [Authentication](#authentication)
 - [File uploads](#file-uploads)
 - [Errors](#errors)
@@ -23,6 +25,7 @@ The full API of this library can be found in [api.md](./api.md).
 - [Helpers](#helpers)
 - [Logging](#logging)
 - [Requirements](#requirements)
+- [Straddle documentation and support](#straddle-documentation-and-support)
 
 <br />
 
@@ -43,14 +46,34 @@ const client = new StraddleAPI({
   bearer: process.env['BEARER'], // defaults to the BEARER env var
 });
 
-const account = await client.accounts.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+const page = await client.customers.list({
+  page_number: 1,
+  page_size: 10,
+  sort_order: 'asc',
+});
 
-console.log(account);
+console.log(page);
 ```
 
 The examples in the following sections assume a `client` configured as shown above.
 
 See the [API reference](./api.md) for every available operation.
+
+<br />
+
+## Environments and account scoping
+
+Create an API key in the [Straddle Dashboard](https://dashboard.straddle.com) and match it to the selected environment. Sandbox uses `https://sandbox.straddle.com` (the default) and Production uses `https://production.straddle.com`. You can also override the base URL with `STRADDLE_BASE_URL`. See [environments](https://docs.straddle.com/api-reference/environments) and [API authentication](https://docs.straddle.com/api-reference/authentication).
+
+For SaaS platform keys, pass the `Straddle-Account-Id` parameter to select the embedded account you are acting on. Direct accounts and marketplaces omit `Straddle-Account-Id` on customer, paykey, and Bridge calls and supply it only on seller-scoped operations such as charges and payouts. See [platform account scoping](https://docs.straddle.com/guides/embed/api-headers).
+
+For write operations, pass an `Idempotency-Key` (10 to 40 printable ASCII characters) and reuse the same key when retrying a request. Never reuse an idempotency key after a `400` response. See [idempotency](https://docs.straddle.com/api-reference/idempotency).
+
+<br />
+
+## Idempotency keys
+
+For write operations, pass an idempotency key in the `idempotencyKey` request option or the operation's `'Idempotency-Key'` parameter. The client sends it on automatic retries; reuse the same value when you retry the operation yourself. If you set both, the operation parameter wins. The client does not generate implicit keys, so a write sent without one has no duplicate protection. Keys must be 10 to 40 characters.
 
 <br />
 
@@ -90,7 +113,11 @@ Non-success responses throw generated API errors. Error objects expose status, h
 import { APIError } from '@straddlecom/straddle';
 
 try {
-  const account = await client.accounts.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+  const page = await client.customers.list({
+    page_number: 1,
+    page_size: 10,
+    sort_order: 'asc',
+  });
 } catch (err) {
   if (err instanceof APIError) {
     console.log(err.status, err.name, err.headers);
@@ -213,8 +240,12 @@ The same resource also has:
 Chain `.withResponse()` onto a call to get the parsed value together with the fetch `Response` it came from:
 
 ```ts
-const { data: account, response: httpResponse } = await client.accounts
-  .retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7')
+const { data: page, response: httpResponse } = await client.customers
+  .list({
+    page_number: 1,
+    page_size: 10,
+    sort_order: 'asc',
+  })
   .withResponse();
 console.log(httpResponse.status, httpResponse.headers);
 ```
@@ -256,5 +287,14 @@ The type argument names what the response body is parsed as; the SDK does not ch
 
 - Node.js 20+, a modern browser, or any runtime with `fetch` support
 - TypeScript 5.8+ for type checking, with `moduleResolution` set to `node16` or `nodenext` (from CommonJS or ES modules) or `bundler`
+
+<br />
+
+## Straddle documentation and support
+
+- [API method reference](./api.md) for every generated method, parameter, and type.
+- [Straddle guides](https://docs.straddle.com) for payment flows, sandbox testing, and API concepts.
+- [API errors](https://docs.straddle.com/api-reference/errors) for status codes and recovery guidance.
+- [Straddle Dashboard](https://dashboard.straddle.com) for API keys, webhooks, and sandbox testing.
 
 Powered by Scalar.

@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/straddle-build/straddle-typescript/issues"
   },
-  "homepage": "https://github.com/straddle-build/straddle-typescript",
+  "homepage": "https://straddle.com",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/cjs/index.js",

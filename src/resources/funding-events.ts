@@ -13,7 +13,7 @@ import type * as CustomersAPI from './customers/customers';
 
 export class FundingEvents extends APIResource {
   /**
-   * Returns a paginated list of funding events that match the specified filters.
+   * Returns a paginated list of funding event summaries matching the specified filters. Supports filtering by direction, event type, status, trace ID, and creation dates.
    *
    * @param {FundingEventListParams} [params] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -21,9 +21,10 @@ export class FundingEvents extends APIResource {
    *
    * @example
    * ```ts
-   * const fundingEventSummaryList = await client.fundingEvents.list({
+   * const fundingEventSummaries = await client.fundingEvents.list({
    *   page_number: 1,
    *   page_size: 100,
+   *   sort_by: 'id',
    *   sort_order: 'asc',
    * });
    * ```
@@ -126,7 +127,7 @@ export class FundingEvents extends APIResource {
   }
 
   /**
-   * Returns a paginated list of payments included in the funding event.
+   * Returns a paginated list of payments included in the specified funding event `id`. Includes each payment's type, status, amounts, and trace IDs.
    *
    * @param {string} id - Unique identifier for the funding event.
    * @param {FundingEventListPaymentsParams} [params] - The parameters to send with the request.
@@ -135,13 +136,10 @@ export class FundingEvents extends APIResource {
    *
    * @example
    * ```ts
-   * const fundingEventPaymentList = await client.fundingEvents.listPayments(
-   *   '7c9e6679-7425-40de-944b-e07fc1f90ae7',
-   *   {
-   *     default_sort_order: 'asc',
-   *     sort_order: 'asc',
-   *   },
-   * );
+   * const fundingEventPayments = await client.fundingEvents.listPayments('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   *   default_sort_order: 'asc',
+   *   sort_order: 'asc',
+   * });
    * ```
    */
   listPayments(
@@ -481,6 +479,7 @@ export interface FundingEventListParams {
   page_size?: number;
   /**
    * Query param: Field used to sort the results.
+   * @default id
    */
   sort_by?: 'transfer_date' | 'id' | 'amount';
   /**

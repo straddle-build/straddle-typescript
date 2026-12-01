@@ -106,7 +106,7 @@ Accounts represent businesses that use Straddle through a platform.
 
 ### Get an account
 
-Returns the account with the specified ID.
+Returns the account with the specified `account_id`. Includes the account's status, business profile, capabilities, settings, and access level.
 
 | Direction | Type |
 | --- | --- |
@@ -166,7 +166,7 @@ Returns a paginated list of accounts for your platform. Filter the list by statu
 | Response | [`AccountList`](./src/resources/accounts.ts) |
 
 ```ts
-const accountList = await client.accounts.list({
+const accounts = await client.accounts.list({
   page_number: 1,
   page_size: 100,
   sort_by: 'id',
@@ -220,10 +220,7 @@ Creates one or more capability requests for an account and returns the resulting
 | Response | [`CapabilityRequestList`](./src/resources/capability-requests.ts) |
 
 ```ts
-const capabilityRequestList = await client.capabilityRequests.create(
-  '7c9e6679-7425-40de-944b-e07fc1f90ae7',
-  {},
-);
+const capabilityRequests = await client.capabilityRequests.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
 ```
 
 ### List capability requests
@@ -236,7 +233,7 @@ Returns a paginated list of capability requests for an account. Filter the list 
 | Response | [`CapabilityRequestList`](./src/resources/capability-requests.ts) |
 
 ```ts
-const capabilityRequestList = await client.capabilityRequests.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const capabilityRequests = await client.capabilityRequests.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   page_number: 1,
   page_size: 100,
   sort_by: 'id',
@@ -277,7 +274,7 @@ Returns a paginated list of linked bank accounts. Filter the list by account, sc
 | Response | [`LinkedBankAccountList`](./src/resources/linked-bank-accounts.ts) |
 
 ```ts
-const linkedBankAccountList = await client.linkedBankAccounts.list({
+const linkedBankAccounts = await client.linkedBankAccounts.list({
   page_number: 1,
   page_size: 100,
   sort_by: 'id',
@@ -374,7 +371,7 @@ Returns a paginated list of organizations for your platform. Filter the list by 
 | Response | [`OrganizationList`](./src/resources/organizations.ts) |
 
 ```ts
-const organizationList = await client.organizations.list({
+const organizations = await client.organizations.list({
   page_number: 1,
   page_size: 100,
   sort_by: 'id',
@@ -384,7 +381,7 @@ const organizationList = await client.organizations.list({
 
 ### Get an organization
 
-Returns the organization with the specified ID.
+Returns the organization with the specified `organization_id`. Includes the organization's name, `external_id`, metadata, and timestamps.
 
 | Direction | Type |
 | --- | --- |
@@ -435,7 +432,7 @@ Returns a paginated list of representatives. Filter the list by account, organiz
 | Response | [`RepresentativeList`](./src/resources/representatives.ts) |
 
 ```ts
-const representativeList = await client.representatives.list({
+const representatives = await client.representatives.list({
   page_number: 1,
   page_size: 100,
   sort_by: 'id',
@@ -470,7 +467,7 @@ const representative = await client.representatives.update('7c9e6679-7425-40de-9
 
 ### Get a representative
 
-Returns the representative with the specified ID.
+Returns the representative with the specified `representative_id`. Includes personal details, verification status, and ownership or control relationship flags.
 
 | Direction | Type |
 | --- | --- |
@@ -502,7 +499,7 @@ Bridge connects customer bank accounts and creates paykeys from supported provid
 
 ### Create a paykey from bank account details
 
-Creates a paykey from a routing number, account number, and account type.
+Creates a paykey directly from a customer's `routing_number`, `account_number`, and `account_type`. Returns the new paykey with its status and bank details.
 
 | Direction | Type |
 | --- | --- |
@@ -520,7 +517,7 @@ const paykey = await client.bridge.createBankAccountPaykey({
 
 ### Create a paykey from a Plaid token
 
-Creates a paykey from a Plaid processor token.
+Creates a paykey from a customer's `plaid_token`. Returns the created paykey with its status, institution name, and bank details.
 
 | Direction | Type |
 | --- | --- |
@@ -536,7 +533,7 @@ const paykey = await client.bridge.createPlaidPaykey({
 
 ### Create a Bridge widget session token
 
-Creates a session token for the Bridge widget.
+Creates a `bridge_token` for a customer to initialize the Bridge widget. Use this token to connect bank accounts and create paykeys.
 
 | Direction | Type |
 | --- | --- |
@@ -551,7 +548,7 @@ const bridgeToken = await client.bridge.createToken({
 
 ### Create a paykey from a Quiltt token
 
-Creates a paykey from a Quiltt processor token.
+Creates a paykey from a customer's `quiltt_token`. Returns the created paykey with its unmasked `paykey` value, status, and bank details.
 
 | Direction | Type |
 | --- | --- |
@@ -571,7 +568,7 @@ Customers are individuals or businesses that send or receive payments through yo
 
 ### Get a customer
 
-Returns a customer by `id`.
+Returns a customer by its unique `id`. Includes the customer's profile, verification status, compliance profile, and metadata.
 
 | Direction | Type |
 | --- | --- |
@@ -584,7 +581,7 @@ const customer = await client.customers.retrieve('7c9e6679-7425-40de-944b-e07fc1
 
 ### Update a customer
 
-Updates an existing customer's profile, status, and metadata.
+Updates an existing customer's profile, status, compliance profile, and metadata. Returns the updated customer record.
 
 | Direction | Type |
 | --- | --- |
@@ -626,7 +623,7 @@ Returns a paginated list of customers for the account. Optional query parameters
 | Response | [`CustomerSummaryList`](./src/resources/customers/customers.ts) |
 
 ```ts
-const customerSummaryList = await client.customers.list({
+const customerSummaries = await client.customers.list({
   page_number: 1,
   page_size: 100,
   sort_order: 'asc',
@@ -635,7 +632,7 @@ const customerSummaryList = await client.customers.list({
 
 ### Create a customer
 
-Creates a customer and starts identity, fraud, and risk assessments.
+Creates a customer record and starts identity, fraud, and risk assessments. Returns the created customer with its status, profile details, compliance profile, and configuration.
 
 | Direction | Type |
 | --- | --- |
@@ -753,7 +750,7 @@ Returns a paginated list of paykeys for the account. Optional query parameters f
 | Response | [`PaykeySummaryList`](./src/resources/paykeys/paykeys.ts) |
 
 ```ts
-const paykeySummaryList = await client.paykeys.list({
+const paykeySummaries = await client.paykeys.list({
   page_number: 1,
   page_size: 100,
   sort_order: 'asc',
@@ -774,7 +771,7 @@ const revealedPaykey = await client.paykeys.reveal('7c9e6679-7425-40de-944b-e07f
 
 ### Cancel a paykey
 
-Cancels a paykey so it cannot be used for new payments.
+Cancels a paykey by `id` so it cannot be used for new payments. Accepts an optional cancellation `reason` and returns the updated paykey.
 
 | Direction | Type |
 | --- | --- |
@@ -857,7 +854,7 @@ Charges debit a customer's bank account through a paykey.
 
 ### Get a charge
 
-Returns a charge by its unique identifier.
+Returns a charge by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -953,7 +950,7 @@ const charge = await client.charges.cancel('7c9e6679-7425-40de-944b-e07fc1f90ae7
 
 ### Get an unmasked charge
 
-Return a charge with its sensitive fields unmasked.
+Returns a charge by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -1011,7 +1008,7 @@ Funding events group charge and payout activity into transfers between Straddle 
 
 ### List funding events
 
-Returns a paginated list of funding events that match the specified filters.
+Returns a paginated list of funding event summaries matching the specified filters. Supports filtering by direction, event type, status, trace ID, and creation dates.
 
 | Direction | Type |
 | --- | --- |
@@ -1019,9 +1016,10 @@ Returns a paginated list of funding events that match the specified filters.
 | Response | [`FundingEventSummaryList`](./src/resources/funding-events.ts) |
 
 ```ts
-const fundingEventSummaryList = await client.fundingEvents.list({
+const fundingEventSummaries = await client.fundingEvents.list({
   page_number: 1,
   page_size: 100,
+  sort_by: 'id',
   sort_order: 'asc',
 });
 ```
@@ -1056,7 +1054,7 @@ const fundingEventSimulation = await client.fundingEvents.simulate({
 
 ### List funding event payments
 
-Returns a paginated list of payments included in the funding event.
+Returns a paginated list of payments included in the specified funding event `id`. Includes each payment's type, status, amounts, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -1064,13 +1062,10 @@ Returns a paginated list of payments included in the funding event.
 | Response | [`FundingEventPaymentList`](./src/resources/funding-events.ts) |
 
 ```ts
-const fundingEventPaymentList = await client.fundingEvents.listPayments(
-  '7c9e6679-7425-40de-944b-e07fc1f90ae7',
-  {
-    default_sort_order: 'asc',
-    sort_order: 'asc',
-  },
-);
+const fundingEventPayments = await client.fundingEvents.listPayments('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  default_sort_order: 'asc',
+  sort_order: 'asc',
+});
 ```
 
 ## `Payments`
@@ -1079,7 +1074,7 @@ Payments provide a combined view of charges and payouts.
 
 ### List payments
 
-Returns a paged list of charges and payouts that match the filters.
+Returns a paginated list of charges and payouts matching the specified filters. Supports filtering by payment type, status, customer, paykey, amount range, and dates.
 
 | Direction | Type |
 | --- | --- |
@@ -1087,7 +1082,7 @@ Returns a paged list of charges and payouts that match the filters.
 | Response | [`PaymentSummaryList`](./src/resources/payments.ts) |
 
 ```ts
-const paymentSummaryList = await client.payments.list({
+const paymentSummaries = await client.payments.list({
   page_number: 1,
   page_size: 100,
   sort_by: 'id',
@@ -1103,7 +1098,7 @@ Payouts send money to a customer's bank account through a paykey.
 
 ### Get a payout
 
-Returns a payout by its unique identifier.
+Returns a payout by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |
@@ -1189,7 +1184,7 @@ const payout = await client.payouts.cancel('7c9e6679-7425-40de-944b-e07fc1f90ae7
 
 ### Get an unmasked payout
 
-Return a payout with its sensitive fields unmasked.
+Returns a payout by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
 
 | Direction | Type |
 | --- | --- |

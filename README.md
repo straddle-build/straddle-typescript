@@ -12,10 +12,14 @@ The full API of this library can be found in [api.md](./api.md).
 - [Usage](#usage)
 - [API Reference](./api.md)
 - [Authentication](#authentication)
+- [File uploads](#file-uploads)
 - [Errors](#errors)
 - [Client Options](#client-options)
 - [Request Options](#request-options)
 - [Retries and Timeouts](#retries-and-timeouts)
+- [Webhooks](#webhooks)
+- [Raw responses](#raw-responses)
+- [Undocumented requests](#undocumented-requests)
 - [Helpers](#helpers)
 - [Logging](#logging)
 - [Requirements](#requirements)
@@ -56,11 +60,25 @@ Pass credentials to the generated client constructor. Environment variables are 
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `bearer` | `string \| provider` | - | Send the API key as a bearer token in the `Authorization` header. Defaults to BEARER. |
+| `bearer` | `string \| AuthTokenProvider` | - | Send the API key as a bearer token in the `Authorization` header. Defaults to BEARER. |
 
 Declared schemes:
 
 - `Bearer` bearer token
+
+<br />
+
+## File uploads
+
+A file parameter is typed `Uploadable`: a `File`, a `Blob`, a fetch `Response`, or a Node.js `fs.ReadStream` such as `fs.createReadStream(path)`.
+
+```ts
+const charge = await client.charges.uploadAuthorizationProof('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  File: new File(['file'], 'file'),
+});
+```
+
+For anything else — a `Buffer`, a `Uint8Array`, an `ArrayBuffer` or an async iterable of chunks — `await toFile(contents, name)` from `@straddlecom/straddle` wraps it in a `File` with the name the part is sent under.
 
 <br />
 
@@ -109,8 +127,8 @@ const client = new StraddleAPI({
 | `defaultQuery` | `Record<string, string \| undefined>` | - | Query parameters sent with every request. |
 | `fetchOptions` | `RequestInit` | - | Additional fetch options sent with every request. |
 | `fetch` | `Fetch` | - | Custom fetch implementation. |
-| `logLevel` | `"off" \| "error" \| "warn" \| "info" \| "debug" \| null` | `process.env["STRADDLE_LOG"]` | Controls request and retry debug logging. |
-| `logger` | `Logger \| null` | `console` | Custom logger implementation. |
+| `logLevel` | `"off" \| "error" \| "warn" \| "info" \| "debug"` | `process.env["STRADDLE_LOG"] ?? "warn"` | Controls request and retry debug logging. `"off"` turns logging off. |
+| `logger` | `Logger` | `console` | Custom logger implementation. |
 
 <br />
 
@@ -135,9 +153,93 @@ Generated clients support request timeouts and retry temporary failures such as 
 
 <br />
 
+## Webhooks
+
+The webhook helper verifies the signature of each delivery your server receives, then decodes its body into a typed event. Pass it the request body exactly as it arrived, before any JSON parsing, together with the request headers: the signature covers the raw body, so one that was parsed and re-serialized fails verification. A delivery whose signature does not verify is rejected before it is decoded.
+
+```ts
+// `body` is the raw request body as a string; `headers` holds the request headers.
+const event = client.webhooks.unwrap(body, { headers });
+```
+
+The signing secret comes from the client's `webhookSecret` option, which defaults to the `STRADDLE_WEBHOOK_SECRET` environment variable. Pass `key` to use a different secret for one call.
+
+A delivery that fails verification throws `WebhookVerificationError`, exported from the package root. Check for it with `isWebhookVerificationError(error)`, exported beside it:
+
+```ts
+import { isWebhookVerificationError } from '@straddlecom/straddle';
+
+try {
+  const event = client.webhooks.unwrap(body, { headers });
+} catch (error) {
+  if (!isWebhookVerificationError(error)) throw error;
+  // Not a genuine delivery: reject it, for example with a 400 response.
+}
+```
+
+The guard needs no setup: it matches the SDK's class and its subclasses, and the `standardwebhooks` class of the same name from any copy of that library, in every runtime. `WebhookVerificationError` extends `Error`, not the SDK's base error class, so a handler that catches the SDK's API errors does not also catch a forged or stale delivery.
+
+A handler that still imports `WebhookVerificationError` from `standardwebhooks` and checks `instanceof` against it matches the SDK's refusals as follows:
+
+| Where the handler runs | `instanceof` against the `standardwebhooks` class |
+| --- | --- |
+| Node or Bun, loading `standardwebhooks` from the application's `node_modules` (CommonJS or ES modules) | Matches on its own |
+| A Jest test with Jest's default CommonJS modules | Matches on its own |
+| An application bundled with webpack, esbuild or Vite | Needs `registerWebhookErrorClass` |
+| A browser | Needs `registerWebhookErrorClass` |
+| An edge runtime | Needs `registerWebhookErrorClass` |
+| A Jest test that runs as ES modules | Needs `registerWebhookErrorClass` |
+
+Register the class your application imports once, at startup, and `instanceof` matches everywhere:
+
+```ts
+import { WebhookVerificationError } from 'standardwebhooks';
+import { registerWebhookErrorClass } from '@straddlecom/straddle';
+
+registerWebhookErrorClass(WebhookVerificationError);
+```
+
+Registering is safe to repeat, and it only adds the SDK's refusals to what the class matches.
+
+The same resource also has:
+
+- `client.webhooks.verifySignature(body, headers)` checks a delivery's signature, and fails when it does not verify.
+- `client.webhooks.parseUnsafe(body)` decodes a body into a typed event without checking its signature. Use it only for a body verified elsewhere, or in tests.
+
+<br />
+
+## Raw responses
+
+Chain `.withResponse()` onto a call to get the parsed value together with the fetch `Response` it came from:
+
+```ts
+const { data: account, response: httpResponse } = await client.accounts
+  .retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7')
+  .withResponse();
+console.log(httpResponse.status, httpResponse.headers);
+```
+
+`.asResponse()` returns the `Response` without reading its body, so you can read it yourself, for example as a stream. The request timeout stops applying once it resolves, so a slow body is read at your own pace.
+
+<br />
+
+## Undocumented requests
+
+For an endpoint the SDK has no method for, call the client’s `get`, `post`, `put`, `patch` or `delete` with a path relative to the base URL and a request options object (`body`, `query`, `headers` and the rest). These calls go through the client’s authentication, retries and timeouts:
+
+```ts
+const result = await client.post<{ id: string }>('/undocumented/endpoint', {
+  body: { name: 'value' },
+  query: { dry_run: true },
+});
+```
+
+The type argument names what the response body is parsed as; the SDK does not check it.
+
+<br />
+
 ## Helpers
 
-- Use `.withResponse()` on any request to inspect both parsed data and the raw `Response` object.
 - Every operation returns an `APIPromise`, so you can `await` it directly or chain `.withResponse()`.
 
 <br />
@@ -146,12 +248,13 @@ Generated clients support request timeouts and retry temporary failures such as 
 
 - Set `logLevel: "debug"` to log request URLs, options, response status, response headers, and retry attempts.
 - Pass a custom `logger` to route logs into your own observability pipeline.
-- Set `logLevel: null` to disable environment-driven logging.
+- Set `logLevel: "off"` to turn logging off, whatever `STRADDLE_LOG` says. Without `logLevel`, the client reads that environment variable, then defaults to `"warn"`.
 
 <br />
 
 ## Requirements
 
 - Node.js 20+, a modern browser, or any runtime with `fetch` support
+- TypeScript 5.8+ for type checking, with `moduleResolution` set to `node16` or `nodenext` (from CommonJS or ES modules) or `bundler`
 
 Powered by Scalar.

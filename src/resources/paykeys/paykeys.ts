@@ -105,7 +105,7 @@ export class Paykeys extends APIResource {
    *
    * @example
    * ```ts
-   * const paykeySummaryList = await client.paykeys.list({
+   * const paykeySummaries = await client.paykeys.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_order: 'asc',
@@ -173,7 +173,7 @@ export class Paykeys extends APIResource {
   }
 
   /**
-   * Cancels a paykey so it cannot be used for new payments.
+   * Cancels a paykey by `id` so it cannot be used for new payments. Accepts an optional cancellation `reason` and returns the updated paykey.
    *
    * @param {string} id - Unique identifier for the paykey.
    * @param {PaykeyCancelParams} [params] - The parameters to send with the request.

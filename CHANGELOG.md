@@ -1,5 +1,309 @@
 # Changelog
 
+## [1.1.0](https://github.com/straddle-build/straddle-typescript/compare/v1.0.4...v1.1.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 393 breaking changes to the SDK surface.
+    - `400` error response of `accounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `accounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `accounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `accounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `accounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `accounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `accounts.update` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `accounts.update` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `accounts.update` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `accounts.update` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `accounts.update` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `accounts.create` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `accounts.create` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `accounts.create` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `accounts.create` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `accounts.create` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `accounts.list` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `accounts.list` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `accounts.list` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `accounts.list` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `accounts.list` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `accounts.list` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `accounts.onboard` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `accounts.onboard` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `accounts.onboard` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `accounts.onboard` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `accounts.onboard` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `accounts.simulateOnboarding` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `accounts.simulateOnboarding` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `accounts.simulateOnboarding` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `accounts.simulateOnboarding` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `accounts.simulateOnboarding` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `capabilityRequests.create` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `capabilityRequests.create` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `capabilityRequests.create` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `capabilityRequests.create` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `capabilityRequests.create` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `capabilityRequests.list` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `capabilityRequests.list` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `capabilityRequests.list` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `capabilityRequests.list` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `capabilityRequests.list` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `capabilityRequests.list` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `linkedBankAccounts.create` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `linkedBankAccounts.create` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `linkedBankAccounts.create` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `linkedBankAccounts.create` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `linkedBankAccounts.create` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `linkedBankAccounts.list` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `linkedBankAccounts.list` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `linkedBankAccounts.list` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `linkedBankAccounts.list` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `linkedBankAccounts.list` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `linkedBankAccounts.list` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `linkedBankAccounts.update` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `linkedBankAccounts.update` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `linkedBankAccounts.update` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `linkedBankAccounts.update` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `linkedBankAccounts.update` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `linkedBankAccounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `linkedBankAccounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `linkedBankAccounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `linkedBankAccounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `linkedBankAccounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `linkedBankAccounts.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `linkedBankAccounts.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `linkedBankAccounts.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `linkedBankAccounts.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `linkedBankAccounts.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `linkedBankAccounts.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `linkedBankAccounts.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `linkedBankAccounts.cancel` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `linkedBankAccounts.cancel` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `linkedBankAccounts.cancel` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `linkedBankAccounts.cancel` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `linkedBankAccounts.cancel` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `organizations.create` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `organizations.create` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `organizations.create` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `organizations.create` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `organizations.create` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `organizations.list` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `organizations.list` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `organizations.list` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `organizations.list` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `organizations.list` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `organizations.list` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `organizations.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `organizations.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `organizations.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `organizations.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `organizations.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `organizations.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `representatives.create` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `representatives.create` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `representatives.create` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `representatives.create` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `representatives.create` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `representatives.list` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `representatives.list` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `representatives.list` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `representatives.list` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `representatives.list` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `representatives.list` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `representatives.update` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `representatives.update` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `representatives.update` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `representatives.update` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `representatives.update` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `representatives.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `representatives.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `representatives.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `representatives.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `representatives.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `representatives.retrieve` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `representatives.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `401` error response of `representatives.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `403` error response of `representatives.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `404` error response of `representatives.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `422` error response of `representatives.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `500` error response of `representatives.listUnmasked` changed from `embed_error_response` to `text/plain`.
+    - `400` error response of `bridge.createBankAccountPaykey` changed from `error_response` to `application/json`.
+    - `401` error response of `bridge.createBankAccountPaykey` changed from `error_response` to `text/plain`.
+    - `403` error response of `bridge.createBankAccountPaykey` changed from `error_response` to `text/plain`.
+    - `422` error response of `bridge.createBankAccountPaykey` changed from `error_response` to `text/plain`.
+    - `500` error response of `bridge.createBankAccountPaykey` changed from `error_response` to `text/plain`.
+    - `400` error response of `bridge.createPlaidPaykey` changed from `error_response` to `text/plain`.
+    - `401` error response of `bridge.createPlaidPaykey` changed from `error_response` to `text/plain`.
+    - `403` error response of `bridge.createPlaidPaykey` changed from `error_response` to `text/plain`.
+    - `422` error response of `bridge.createPlaidPaykey` changed from `error_response` to `text/plain`.
+    - `500` error response of `bridge.createPlaidPaykey` changed from `error_response` to `text/plain`.
+    - `400` error response of `bridge.createToken` changed from `error_response` to `text/plain`.
+    - `401` error response of `bridge.createToken` changed from `error_response` to `text/plain`.
+    - `403` error response of `bridge.createToken` changed from `error_response` to `text/plain`.
+    - `422` error response of `bridge.createToken` changed from `error_response` to `text/plain`.
+    - `500` error response of `bridge.createToken` changed from `error_response` to `text/plain`.
+    - `400` error response of `bridge.createQuilttPaykey` changed from `error_response` to `text/plain`.
+    - `401` error response of `bridge.createQuilttPaykey` changed from `error_response` to `text/plain`.
+    - `403` error response of `bridge.createQuilttPaykey` changed from `error_response` to `text/plain`.
+    - `422` error response of `bridge.createQuilttPaykey` changed from `error_response` to `text/plain`.
+    - `500` error response of `bridge.createQuilttPaykey` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.retrieve` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.retrieve` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.retrieve` changed from `error_response` to `text/plain`.
+    - `404` error response of `customers.retrieve` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.retrieve` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.retrieve` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.update` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.update` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.update` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.update` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.update` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.delete` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.delete` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.delete` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.delete` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.delete` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.list` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.list` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.list` changed from `error_response` to `text/plain`.
+    - `404` error response of `customers.list` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.list` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.list` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.create` changed from `error_response` to `application/json`.
+    - `401` error response of `customers.create` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.create` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.create` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.create` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.listUnmasked` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.listUnmasked` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.listUnmasked` changed from `error_response` to `text/plain`.
+    - `404` error response of `customers.listUnmasked` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.listUnmasked` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.listUnmasked` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.refreshReview` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.refreshReview` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.refreshReview` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.refreshReview` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.refreshReview` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.review.list` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.review.list` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.review.list` changed from `error_response` to `text/plain`.
+    - `404` error response of `customers.review.list` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.review.list` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.review.list` changed from `error_response` to `text/plain`.
+    - `400` error response of `customers.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `401` error response of `customers.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `403` error response of `customers.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `422` error response of `customers.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `500` error response of `customers.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.retrieve` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.retrieve` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.retrieve` changed from `error_response` to `text/plain`.
+    - `404` error response of `paykeys.retrieve` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.retrieve` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.retrieve` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.listUnmasked` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.listUnmasked` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.listUnmasked` changed from `error_response` to `text/plain`.
+    - `404` error response of `paykeys.listUnmasked` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.listUnmasked` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.listUnmasked` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.list` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.list` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.list` changed from `error_response` to `text/plain`.
+    - `404` error response of `paykeys.list` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.list` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.list` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.reveal` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.reveal` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.reveal` changed from `error_response` to `text/plain`.
+    - `404` error response of `paykeys.reveal` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.reveal` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.reveal` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.cancel` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.cancel` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.cancel` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.cancel` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.cancel` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.refreshReview` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.refreshReview` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.refreshReview` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.refreshReview` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.refreshReview` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.refreshBalance` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.refreshBalance` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.refreshBalance` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.refreshBalance` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.refreshBalance` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.unblock` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.unblock` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.unblock` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.unblock` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.unblock` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.review.setVerificationDecision` changed from `error_response` to `text/plain`.
+    - `400` error response of `paykeys.review.list` changed from `error_response` to `text/plain`.
+    - `401` error response of `paykeys.review.list` changed from `error_response` to `text/plain`.
+    - `403` error response of `paykeys.review.list` changed from `error_response` to `text/plain`.
+    - `404` error response of `paykeys.review.list` changed from `error_response` to `text/plain`.
+    - `422` error response of `paykeys.review.list` changed from `error_response` to `text/plain`.
+    - `500` error response of `paykeys.review.list` changed from `error_response` to `text/plain`.
+    - `400` error response of `charges.retrieve` changed from `error_response` to `text/plain`.
+    - `401` error response of `charges.retrieve` changed from `error_response` to `text/plain`.
+    - `403` error response of `charges.retrieve` changed from `error_response` to `text/plain`.
+    - `404` error response of `charges.retrieve` changed from `error_response` to `text/plain`.
+    - `422` error response of `charges.retrieve` changed from `error_response` to `text/plain`.
+    - `500` error response of `charges.retrieve` changed from `error_response` to `text/plain`.
+    - `400` error response of `charges.update` changed from `error_response` to `text/plain`.
+    - `401` error response of `charges.update` changed from `error_response` to `text/plain`.
+    - `403` error response of `charges.update` changed from `error_response` to `text/plain`.
+    - `422` error response of `charges.update` changed from `error_response` to `text/plain`.
+    - `500` error response of `charges.update` changed from `error_response` to `text/plain`.
+    - `400` error response of `charges.create` changed from `error_response` to `application/json`.
+    - `401` error response of `charges.create` changed from `error_response` to `text/plain`.
+    - `403` error response of `charges.create` changed from `error_response` to `text/plain`.
+    - `422` error response of `charges.create` changed from `error_response` to `text/plain`.
+    - `500` error response of `charges.create` changed from `error_response` to `text/plain`.
+    - `400` error response of `charges.hold` changed from `error_response` to `text/plain`.
+    - `401` error response of `charges.hold` changed from `error_response` to `text/plain`.
+    - `403` error response of `charges.hold` changed from `error_response` to `text/plain`.
+    - `422` error response of `charges.hold` changed from `error_response` to `text/plain`.
+    - `500` error response of `charges.hold` changed from `error_response` to `text/plain`.
+    - `400` error response of `charges.release` changed from `error_response` to `text/plain`.
+    - `401` error response of `charges.release` changed from `error_response` to `text/plain`.
+    - `403` error response of `charges.release` changed from `error_response` to `text/plain`.
+    - `422` error response of `charges.release` changed from `error_response` to `text/plain`.
+    - `500` error response of `charges.release` changed from `error_response` to `text/plain`.
+    - `400` error response of `charges.cancel` changed from `error_response` to `text/plain`.
+    - `401` error response of `charges.cancel` changed from `error_response` to `text/plain`.
+    - `403` error response of `charges.cancel` changed from `error_response` to `text/plain`.
+    - `422` error response of `charg…
+
+### Features
+
+* **api:** update SDK surface (394 changes) ([dc2da95](https://github.com/straddle-build/straddle-typescript/commit/dc2da957d21730aabf5652fe86adf76baa3434af))
+
+
+### Bug Fixes
+
+* restore Idempotency-Key behavior (ME-899) and README quickstart after 1.0.6 sync ([31639aa](https://github.com/straddle-build/straddle-typescript/commit/31639aa307026aafd6010fadbcf31708f1f66f8a))
+* send Idempotency-Key for the idempotencyKey request option ([c674dce](https://github.com/straddle-build/straddle-typescript/commit/c674dcef7205d8394fcca4dd0faee42f56d17ac6))
+* send Idempotency-Key header for idempotencyKey request option ([496dddf](https://github.com/straddle-build/straddle-typescript/commit/496dddf00e0596ae0820f1a87b732ea9c1d94e95))
+
+
+### Chores
+
+* release 1.1.0 ([de37829](https://github.com/straddle-build/straddle-typescript/commit/de3782916ad0b317d8ab924affb5c67e4d5b7c56))
+* temporarily align conflicting files for Scalar 0.47.0 / API 1.0.6 regeneration ([b61662a](https://github.com/straddle-build/straddle-typescript/commit/b61662a0859dd1489fccc44a75c85556b7774d31))
+
+
+### Documentation
+
+* refresh TypeScript SDK quickstart and examples ([#8](https://github.com/straddle-build/straddle-typescript/issues/8)) ([c6c2735](https://github.com/straddle-build/straddle-typescript/commit/c6c273527ebb24941a4f75cc39f298e4579d7e0d))
+
 ## [1.0.4](https://github.com/straddle-build/straddle-typescript/compare/v1.0.0...v1.0.4) (2026-09-13)
 
 

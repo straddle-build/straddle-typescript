@@ -11,7 +11,7 @@ import type * as CustomersAPI from './customers/customers';
 
 export class Payments extends APIResource {
   /**
-   * Returns a paged list of charges and payouts that match the filters.
+   * Returns a paginated list of charges and payouts matching the specified filters. Supports filtering by payment type, status, customer, paykey, amount range, and dates.
    *
    * @param {PaymentListParams} [params] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -19,7 +19,7 @@ export class Payments extends APIResource {
    *
    * @example
    * ```ts
-   * const paymentSummaryList = await client.payments.list({
+   * const paymentSummaries = await client.payments.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_by: 'id',

@@ -13,7 +13,7 @@ import type * as CustomersAPI from './customers/customers';
 
 export class Charges extends APIResource {
   /**
-   * Returns a charge by its unique identifier.
+   * Returns a charge by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
    *
    * @param {string} id - Unique identifier for the charge.
    * @param {ChargeRetrieveParams} [params] - The parameters to send with the request.
@@ -258,7 +258,7 @@ export class Charges extends APIResource {
   }
 
   /**
-   * Return a charge with its sensitive fields unmasked.
+   * Returns a charge by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
    *
    * @param {string} id - Unique identifier for the charge.
    * @param {ChargeListUnmaskedParams} [params] - The parameters to send with the request.

@@ -30,7 +30,7 @@ export class Customers extends APIResource {
   review: ReviewAPI.Review = new ReviewAPI.Review(this._client);
 
   /**
-   * Returns a customer by `id`.
+   * Returns a customer by its unique `id`. Includes the customer's profile, verification status, compliance profile, and metadata.
    *
    * @param {string} id - Unique identifier for the customer.
    * @param {CustomerRetrieveParams} [params] - The parameters to send with the request.
@@ -66,7 +66,7 @@ export class Customers extends APIResource {
   }
 
   /**
-   * Updates an existing customer's profile, status, and metadata.
+   * Updates an existing customer's profile, status, compliance profile, and metadata. Returns the updated customer record.
    *
    * @param {string} id - Unique identifier for the customer.
    * @param {CustomerUpdateParams} params - The parameters to send with the request.
@@ -156,7 +156,7 @@ export class Customers extends APIResource {
    *
    * @example
    * ```ts
-   * const customerSummaryList = await client.customers.list({
+   * const customerSummaries = await client.customers.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_order: 'asc',
@@ -188,7 +188,7 @@ export class Customers extends APIResource {
   }
 
   /**
-   * Creates a customer and starts identity, fraud, and risk assessments.
+   * Creates a customer record and starts identity, fraud, and risk assessments. Returns the created customer with its status, profile details, compliance profile, and configuration.
    *
    * @param {CustomerCreateParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.

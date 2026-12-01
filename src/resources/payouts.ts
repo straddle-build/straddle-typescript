@@ -14,7 +14,7 @@ import type * as CustomersAPI from './customers/customers';
 
 export class Payouts extends APIResource {
   /**
-   * Returns a payout by its unique identifier.
+   * Returns a payout by its unique `id`. Includes payment amount, status history, customer and paykey details, funding IDs, and trace IDs.
    *
    * @param {string} id - Unique identifier for the payout.
    * @param {PayoutRetrieveParams} [params] - The parameters to send with the request.
@@ -259,7 +259,7 @@ export class Payouts extends APIResource {
   }
 
   /**
-   * Return a payout with its sensitive fields unmasked.
+   * Returns a payout by `id` with sensitive fields unmasked, including the full `paykey` value. Includes payment status history, funding IDs, and trace IDs.
    *
    * @param {string} id - Unique identifier for the payout.
    * @param {PayoutListUnmaskedParams} [params] - The parameters to send with the request.

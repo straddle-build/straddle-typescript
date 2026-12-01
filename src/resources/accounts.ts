@@ -8,7 +8,7 @@ import { path as __scalarPath } from '../internal/utils/path';
 
 export class Accounts extends APIResource {
   /**
-   * Returns the account with the specified ID.
+   * Returns the account with the specified `account_id`. Includes the account's status, business profile, capabilities, settings, and access level.
    *
    * @param {string} accountID - The ID of the account.
    * @param {AccountRetrieveParams} [params] - The parameters to send with the request.
@@ -131,7 +131,7 @@ export class Accounts extends APIResource {
    *
    * @example
    * ```ts
-   * const accountList = await client.accounts.list({
+   * const accounts = await client.accounts.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_by: 'id',

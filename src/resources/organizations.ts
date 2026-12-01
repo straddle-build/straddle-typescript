@@ -52,7 +52,7 @@ export class Organizations extends APIResource {
    *
    * @example
    * ```ts
-   * const organizationList = await client.organizations.list({
+   * const organizations = await client.organizations.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_by: 'id',
@@ -79,7 +79,7 @@ export class Organizations extends APIResource {
   }
 
   /**
-   * Returns the organization with the specified ID.
+   * Returns the organization with the specified `organization_id`. Includes the organization's name, `external_id`, metadata, and timestamps.
    *
    * @param {string} organizationID - The ID of the organization.
    * @param {OrganizationRetrieveParams} [params] - The parameters to send with the request.

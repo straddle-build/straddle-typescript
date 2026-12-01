@@ -18,10 +18,7 @@ export class CapabilityRequests extends APIResource {
    *
    * @example
    * ```ts
-   * const capabilityRequestList = await client.capabilityRequests.create(
-   *   '7c9e6679-7425-40de-944b-e07fc1f90ae7',
-   *   {},
-   * );
+   * const capabilityRequests = await client.capabilityRequests.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
    * ```
    */
   create(
@@ -59,7 +56,7 @@ export class CapabilityRequests extends APIResource {
    *
    * @example
    * ```ts
-   * const capabilityRequestList = await client.capabilityRequests.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const capabilityRequests = await client.capabilityRequests.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   page_number: 1,
    *   page_size: 100,
    *   sort_by: 'id',
@@ -198,12 +195,12 @@ export namespace CapabilityRequestCreateParams {
     enable: boolean;
     /**
      * Maximum amount in cents for one charge.
-     * @format double
+     * @format int64
      */
     max_amount: number;
     /**
      * Daily charge amount limit in cents.
-     * @format double
+     * @format int64
      */
     daily_amount: number;
     /**
@@ -213,7 +210,7 @@ export namespace CapabilityRequestCreateParams {
     monthly_count: number;
     /**
      * Monthly charge amount limit in cents.
-     * @format double
+     * @format int64
      */
     monthly_amount: number;
   }
@@ -225,12 +222,12 @@ export namespace CapabilityRequestCreateParams {
     enable: boolean;
     /**
      * Maximum amount in cents for one payout.
-     * @format double
+     * @format int64
      */
     max_amount: number;
     /**
      * Daily payout amount limit in cents.
-     * @format double
+     * @format int64
      */
     daily_amount: number;
     /**
@@ -240,7 +237,7 @@ export namespace CapabilityRequestCreateParams {
     monthly_count: number;
     /**
      * Monthly payout amount limit in cents.
-     * @format double
+     * @format int64
      */
     monthly_amount: number;
   }

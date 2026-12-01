@@ -63,7 +63,7 @@ export class Representatives extends APIResource {
    *
    * @example
    * ```ts
-   * const representativeList = await client.representatives.list({
+   * const representatives = await client.representatives.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_by: 'id',
@@ -140,7 +140,7 @@ export class Representatives extends APIResource {
   }
 
   /**
-   * Returns the representative with the specified ID.
+   * Returns the representative with the specified `representative_id`. Includes personal details, verification status, and ownership or control relationship flags.
    *
    * @param {string} representativeID - The ID of the representative.
    * @param {RepresentativeRetrieveParams} [params] - The parameters to send with the request.

@@ -59,7 +59,7 @@ export class LinkedBankAccounts extends APIResource {
    *
    * @example
    * ```ts
-   * const linkedBankAccountList = await client.linkedBankAccounts.list({
+   * const linkedBankAccounts = await client.linkedBankAccounts.list({
    *   page_number: 1,
    *   page_size: 100,
    *   sort_by: 'id',

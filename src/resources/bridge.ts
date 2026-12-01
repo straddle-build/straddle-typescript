@@ -8,7 +8,7 @@ import type * as AccountsAPI from './accounts';
 
 export class Bridge extends APIResource {
   /**
-   * Creates a paykey from a routing number, account number, and account type.
+   * Creates a paykey directly from a customer's `routing_number`, `account_number`, and `account_type`. Returns the new paykey with its status and bank details.
    *
    * @param {BridgeCreateBankAccountPaykeyParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -51,7 +51,7 @@ export class Bridge extends APIResource {
   }
 
   /**
-   * Creates a paykey from a Plaid processor token.
+   * Creates a paykey from a customer's `plaid_token`. Returns the created paykey with its status, institution name, and bank details.
    *
    * @param {BridgeCreatePlaidPaykeyParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -92,7 +92,7 @@ export class Bridge extends APIResource {
   }
 
   /**
-   * Creates a session token for the Bridge widget.
+   * Creates a `bridge_token` for a customer to initialize the Bridge widget. Use this token to connect bank accounts and create paykeys.
    *
    * @param {BridgeCreateTokenParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -129,7 +129,7 @@ export class Bridge extends APIResource {
   }
 
   /**
-   * Creates a paykey from a Quiltt processor token.
+   * Creates a paykey from a customer's `quiltt_token`. Returns the created paykey with its unmasked `paykey` value, status, and bank details.
    *
    * @param {BridgeCreateQuilttPaykeyParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -250,7 +250,7 @@ export interface Paykey {
    */
   updated_at: string;
   /**
-   * Masked paykey value.
+   * Paykey value. Paykey create responses return the full value for creating payments. Store it securely. Other responses return it masked.
    */
   paykey: string;
   config: PaykeyConfiguration;

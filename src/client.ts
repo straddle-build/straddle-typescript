@@ -406,7 +406,7 @@ export class StraddleAPI {
    */
   fetch: Fetch;
   #encoder: Opts.RequestEncoder;
-  protected idempotencyHeader?: string;
+  protected idempotencyHeader?: string = 'Idempotency-Key';
   private _baseURLOverridden: boolean;
   private _defaultBaseURL: string;
   private _options: ClientOptions;
@@ -1144,9 +1144,10 @@ export class StraddleAPI {
     retryCount: number;
   }): Promise<NullableHeaders> {
     let idempotencyHeaders: HeadersLike = {};
-    if (this.idempotencyHeader) {
-      if (!options.idempotencyKey && method !== 'get') options.idempotencyKey = this.defaultIdempotencyKey();
-      if (options.idempotencyKey) idempotencyHeaders[this.idempotencyHeader] = options.idempotencyKey;
+    // Send only a caller-supplied key: Straddle chose no implicit keys, and the generated default
+    // key is longer than the gateway's 10-40 character Idempotency-Key limit.
+    if (this.idempotencyHeader && options.idempotencyKey && method !== 'get') {
+      idempotencyHeaders[this.idempotencyHeader] = options.idempotencyKey;
     }
 
     const headers = buildHeaders([

@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.1](https://github.com/straddle-build/straddle-typescript/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### Chores
+
+* **api:** update generated SDK content ([a7d5ea6](https://github.com/straddle-build/straddle-typescript/commit/a7d5ea6e86e492c44e1f0267e2d6588e4df3d697))
+* **api:** update generated SDK content ([f2be3ca](https://github.com/straddle-build/straddle-typescript/commit/f2be3ca0afdcc1f67a6a874ef333ccc903f985dd))
+
+
+### Documentation
+
+* hand README.md ownership to Scalar readme.sections config ([e33bd79](https://github.com/straddle-build/straddle-typescript/commit/e33bd79bfa384a8dd3374f9fa70f7edebdeace13))
+
 ## [1.1.0](https://github.com/straddle-build/straddle-typescript/compare/v1.0.4...v1.1.0) (2026-12-01)
 
 
